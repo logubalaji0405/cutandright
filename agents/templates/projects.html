@@ -32,6 +32,7 @@
 </style>
 <section class="projects-wrap"><div class="container">
  <div class="projects-header"><h1>Our Projects</h1><p>Creative work, videos and campaigns by our team.</p></div>
+ <div class="project-toolbar"><a href="{% url 'add_project' %}" class="btn"><i class="fa-solid fa-plus me-2"></i>Add Project</a></div>
  <div class="reels-grid" id="projectGrid">
  {% for project in projects %}
   <article class="reel-card {% if forloop.counter > 4 %}project-hidden{% endif %}" data-bs-toggle="modal" data-bs-target="#projectModal{{ project.id }}">
