@@ -1,0 +1,1050 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #85CED1;
+    --secondary: #5BB9BE;
+    --accent: #C6E9E9;
+    --dark: #081719;
+    --card: #17383B;
+    --text: #F3FFFF;
+    --muted: #B9D1D2;
+    --border: rgba(133,206,209,.25);
+    --glow: rgba(133,206,209,.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif !important;
+    background:
+        radial-gradient(circle at top right, rgba(133,206,209,.12), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(91,185,190,.10), transparent 40%),
+        var(--dark) !important;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* HERO */
+
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0;
+    background:
+        linear-gradient(rgba(4,22,24,.88), rgba(6,59,60,.82)),
+        url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1400');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-title {
+    color: white;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 0 0 25px var(--glow);
+}
+
+.hero-text {
+    color: #D0E7E6;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    margin-top: 25px;
+}
+
+.hero-btn,
+.hero-btn-outline {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: .4s;
+}
+
+.hero-btn {
+    background: linear-gradient(135deg, #85CED1, #5BB9BE);
+    color: #071719 !important;
+    font-weight: 700;
+    margin-right: 15px;
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px var(--glow);
+}
+
+.hero-btn-outline {
+    border: 2px solid var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+.hero-btn-outline:hover {
+    background: var(--primary);
+    color: #071719;
+    transform: translateY(-5px);
+}
+
+.hero-image {
+    width: 100%;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 60px rgba(0,0,0,.6);
+    transition: .4s;
+}
+
+.hero-image:hover {
+    transform: scale(1.02);
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    color: var(--primary) !important;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+    text-shadow: 0 0 20px var(--glow);
+}
+
+/* EDITOR SECTION */
+
+.profile-section {
+    padding: 100px 0;
+    background: transparent !important;
+}
+
+.profile-card {
+    height: 100%;
+    border-radius: 25px !important;
+    overflow: hidden;
+    background: linear-gradient(145deg, #17383B, #0C2326) !important;
+    border: 1px solid var(--border) !important;
+    transition: .4s;
+}
+
+.profile-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 35px var(--glow);
+    border-color: var(--primary) !important;
+}
+
+.profile-cover {
+    height: 150px;
+    background: linear-gradient(135deg, #063B3C, #5BB9BE, #85CED1);
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary);
+    margin-top: -65px;
+}
+
+.profile-name {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.profile-role {
+    color: var(--muted);
+}
+
+.follow-btn {
+    border: none;
+    padding: 11px 28px;
+    border-radius: 50px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #85CED1, #5BB9BE);
+    color: #071719 !important;
+    font-weight: 700;
+    transition: .4s;
+}
+
+.follow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px var(--glow);
+}
+
+/* SEE MORE */
+
+.editor-card-item.is-hidden {
+    display: none !important;
+}
+
+.see-more-btn {
+    padding: 13px 38px;
+    border-radius: 50px;
+    border: 1px solid var(--primary);
+    background: linear-gradient(135deg, #85CED1, #5BB9BE);
+    color: #071719;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.see-more-btn:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--glow);
+}
+
+/* SERVICES */
+
+.service-section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #081719, #0D2528) !important;
+}
+
+.service-section h2 {
+    color: var(--primary) !important;
+}
+
+.service-card {
+    height: 100%;
+    border-radius: 25px !important;
+    transition: .4s;
+    background: linear-gradient(145deg, #17383B, #0C2326) !important;
+    color: white !important;
+    border: 1px solid var(--border) !important;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px var(--glow);
+    border-color: var(--primary) !important;
+}
+
+.service-card h4 {
+    color: var(--primary) !important;
+    font-weight: 700;
+}
+
+.service-card p {
+    color: var(--muted) !important;
+}
+
+.service-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #071719;
+    background: linear-gradient(135deg, #85CED1, #5BB9BE);
+    box-shadow: 0 8px 25px var(--glow);
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 100px 20px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(4,22,24,.83), rgba(6,59,60,.85)),
+        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400');
+    background-size: cover;
+    background-position: center;
+}
+
+.cta-section h2 {
+    color: white;
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.cta-section p {
+    color: #D0E7E6;
+    font-size: 1.15rem;
+}
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #85CED1, #5BB9BE);
+    color: #071719 !important;
+    font-weight: 700;
+    transition: .4s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--glow);
+}
+
+/* MODAL */
+
+.modal-content {
+    border: 1px solid var(--border) !important;
+    border-radius: 25px !important;
+    overflow: hidden;
+    background: #102727 !important;
+    color: white !important;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #063B3C, #5BB9BE, #85CED1) !important;
+    color: #071719 !important;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header .modal-title {
+    color: #071719 !important;
+    font-weight: 700;
+}
+
+.modal-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid var(--primary);
+    margin-top: -75px;
+}
+
+.modal-body,
+.modal-body.bg-dark {
+    background: #0D2528 !important;
+    color: white !important;
+}
+
+.modal-body h2,
+.modal-body h4 {
+    color: var(--primary) !important;
+}
+
+.modal-body p {
+    color: var(--muted) !important;
+}
+
+.modal-footer,
+.modal-footer.bg-black {
+    background: #071719 !important;
+    border-top: 1px solid var(--border) !important;
+}
+
+.modal-footer p {
+    color: var(--muted) !important;
+}
+
+.btn-close-white {
+    filter: brightness(0) !important;
+}
+
+/* PROJECT */
+
+.project-box {
+    background: #17383B !important;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 40px;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.project-box img,
+.project-box video {
+    width: 100%;
+    display: block;
+}
+
+.project-content {
+    padding: 25px;
+}
+
+.project-content h4 {
+    color: var(--primary) !important;
+}
+
+.project-content p {
+    color: var(--muted) !important;
+}
+
+/* BUTTONS */
+
+.btn-primary {
+    background: linear-gradient(135deg, #85CED1, #5BB9BE) !important;
+    border-color: var(--primary) !important;
+    color: #071719 !important;
+}
+
+.btn-primary:hover {
+    background: var(--accent) !important;
+    color: #071719 !important;
+}
+
+/* CLIENT FEEDBACK */
+
+.feedback-section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #0D2528, #081719);
+}
+
+.feedback-card {
+    height: 100%;
+    padding: 30px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #17383B, #0C2326);
+    border: 1px solid var(--border);
+    transition: .4s;
+}
+
+.feedback-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px var(--glow);
+    border-color: var(--primary);
+}
+
+.feedback-stars {
+    color: #FFD166;
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+.feedback-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.feedback-card h5 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.feedback-form {
+    background: linear-gradient(145deg, #17383B, #0C2326);
+    padding: 35px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+}
+
+.feedback-form .form-control,
+.feedback-form .form-select {
+    background: #081719;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.feedback-form .form-control:focus,
+.feedback-form .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.feedback-form .form-control::placeholder {
+    color: #9BB7B8;
+}
+
+.feedback-form option {
+    background: #081719;
+    color: white;
+}
+
+.feedback-submit {
+    background: linear-gradient(135deg, #85CED1, #5BB9BE);
+    color: #071719;
+    border: none;
+    padding: 13px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.feedback-submit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--glow);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .feedback-section {
+        padding: 65px 0;
+    }
+
+    .feedback-form {
+        padding: 22px;
+    }
+
+    .hero-section {
+        padding: 100px 0;
+        min-height: auto;
+    }
+
+    .hero-title {
+        font-size: 2.4rem;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+    }
+
+    .hero-image {
+        margin-top: 40px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 40px;
+    }
+
+    .hero-btn,
+    .hero-btn-outline {
+        display: block;
+        margin-bottom: 15px;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .cta-section h2 {
+        font-size: 2rem;
+    }
+
+    .profile-section,
+    .service-section {
+        padding: 65px 0;
+    }
+
+    .profile-card .card-body {
+        padding: 15px !important;
+    }
+
+    .profile-img {
+        width: 90px;
+        height: 90px;
+        margin-top: -50px;
+    }
+
+    .profile-name {
+        font-size: 1.05rem;
+    }
+
+    .profile-role {
+        font-size: .85rem;
+    }
+
+    .follow-btn {
+        padding: 9px 15px;
+        font-size: .8rem;
+    }
+
+    .profile-cover {
+        height: 110px;
+    }
+}
+</style>
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <h1 class="hero-title">
+                    Creative Digital Agency For Modern Brands
+                </h1>
+
+                <p class="hero-text">
+                    We create cinematic reels, premium branding and viral social media content for creators, influencers and businesses.
+                </p>
+
+                <a href="/add-editor/" class="hero-btn">
+                    get start -
+                </a>
+
+                <a href="/contact/" class="hero-btn-outline">
+                    Contact Us
+                </a>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <img
+                    src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200"
+                    class="hero-image"
+                    alt="Creative digital agency">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDITOR SECTION -->
+
+<section class="profile-section">
+    <div class="container">
+
+        <h2 class="section-title">
+            Our Creative Editors
+        </h2>
+
+        <div class="row g-4" id="editorGrid">
+
+            {% for editor in editors %}
+
+            <div class="col-lg-4 col-md-6 col-6 editor-card-item">
+
+                <div class="card profile-card h-100">
+
+                    <div class="profile-cover"></div>
+
+                    <div class="card-body text-center p-4">
+
+                        <img
+                            src="{{ editor.image.url }}"
+                            class="profile-img"
+                            alt="{{ editor.name }}">
+
+                        <h3 class="profile-name mt-3">
+                            {{ editor.name }}
+                        </h3>
+
+                        <p class="profile-role">
+                            {{ editor.role }}
+                        </p>
+
+                        <div class="row mt-4">
+
+                            <div class="col-4">
+                                <h5 class="text-white">{{ editor.posts }}</h5>
+                                <small class="text-light">Posts</small>
+                            </div>
+
+                            <div class="col-4">
+                                <h5 class="text-white">{{ editor.followers }}</h5>
+                                <small class="text-light">Followers</small>
+                            </div>
+
+                            <div class="col-4">
+                                <h5 class="text-white">{{ editor.following }}</h5>
+                                <small class="text-light">Following</small>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="follow-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editorModal{{ editor.id }}">
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDITOR MODAL -->
+
+            <div class="modal fade" id="editorModal{{ editor.id }}" tabindex="-1">
+
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title">
+                                {{ editor.name }}
+                            </h5>
+
+                            <button
+                                type="button"
+                                class="btn-close btn-close-white"
+                                data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body text-center bg-dark p-5">
+
+                            <img
+                                src="{{ editor.image.url }}"
+                                class="modal-img"
+                                alt="{{ editor.name }}">
+
+                            <h2 class="text-white mt-4">
+                                {{ editor.name }}
+                            </h2>
+
+                            <p class="text-light">
+                                {{ editor.role }}
+                            </p>
+
+                            <p class="text-light">
+                                {{ editor.bio }}
+                            </p>
+
+                            <a href="{% url 'projects' %}"
+                               class="btn btn-primary mt-4 px-5 py-3 rounded-pill">
+                                View Projects
+                            </a>
+
+                            <a
+                                href="{{ editor.instagram }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary mt-4 px-5 py-3 rounded-pill">
+
+                                Open Instagram
+
+                            </a>
+
+                        </div>
+
+                        <div class="modal-footer bg-black border-0">
+
+                            <p class="text-light m-0">
+                                © 2026 CUT & RIGHT • Creative Digital Agency
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <p class="text-light">No editors available yet.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- SEE MORE BUTTON -->
+
+        <div class="text-center mt-5" id="seeMoreContainer">
+            <button type="button" id="seeMoreBtn" class="see-more-btn">
+                See More
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="service-section">
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-5">
+            Our Services
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <div class="card service-card p-5 text-center shadow">
+
+                    <div class="service-icon mb-4">
+                        🎬
+                    </div>
+
+                    <h4>Video Editing</h4>
+
+                    <p class="text-muted mt-3">
+                        Cinematic reels and professional videos.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card service-card p-5 text-center shadow">
+
+                    <div class="service-icon mb-4">
+                        📈
+                    </div>
+
+                    <h4>Social Media Growth</h4>
+
+                    <p class="text-muted mt-3">
+                        Increase followers and engagement organically.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card service-card p-5 text-center shadow">
+
+                    <div class="service-icon mb-4">
+                        🚀
+                    </div>
+
+                    <h4>Brand Promotion</h4>
+
+                    <p class="text-muted mt-3">
+                        Premium digital branding for businesses.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CLIENT FEEDBACK SECTION -->
+
+<section class="feedback-section" id="feedback">
+    <div class="container">
+
+        <h2 class="section-title">
+            Client Feedback
+        </h2>
+
+        <p class="text-center mb-5" style="color: var(--muted);">
+            Your feedback helps us create better experiences and amazing content.
+        </p>
+
+        <!-- APPROVED CUSTOMER REVIEWS -->
+
+        <div class="row g-4 mb-5">
+
+            {% for review in feedbacks %}
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feedback-card">
+
+                    <div class="feedback-stars"
+                         aria-label="{{ review.rating }} out of 5 stars">
+
+                        {% for star in "12345" %}
+                            {% if forloop.counter <= review.rating %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+
+                    </div>
+
+                    <p>
+                        “{{ review.message }}”
+                    </p>
+
+                    <h5>
+                        {{ review.name }}
+                    </h5>
+
+                    <small style="color: var(--muted);">
+                        Client
+                    </small>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <p style="color: var(--muted);">
+                    Be the first to share your experience with CUT &amp; RIGHT!
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- FEEDBACK FORM -->
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-8">
+
+                <div class="feedback-form">
+
+                    <h3 class="text-center mb-4"
+                        style="color: var(--primary); font-weight: 700;">
+
+                        Share Your Experience
+
+                    </h3>
+
+                    {% if messages %}
+                        {% for message in messages %}
+
+                            <div class="alert alert-info text-center" role="alert">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+                    {% endif %}
+
+                    <form action="{% url 'submit_feedback' %}" method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                placeholder="Your Name"
+                                maxlength="100"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Your Email"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <select
+                                name="rating"
+                                class="form-select"
+                                required>
+
+                                <option value="">
+                                    Select Your Rating
+                                </option>
+
+                                <option value="5">★★★★★ - Excellent</option>
+                                <option value="4">★★★★ - Very Good</option>
+                                <option value="3">★★★ - Good</option>
+                                <option value="2">★★ - Average</option>
+                                <option value="1">★ - Needs Improvement</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <textarea
+                                name="message"
+                                class="form-control"
+                                rows="5"
+                                placeholder="Write your feedback here..."
+                                required></textarea>
+
+                        </div>
+
+                        <div class="text-center">
+
+                            <button
+                                type="submit"
+                                class="feedback-submit">
+
+                                Submit Feedback
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+    <div class="container">
+
+        <h2>
+            Ready To Grow Your Brand?
+        </h2>
+
+        <p class="mt-4">
+            Work with our professional editors and creative team today.
+        </p>
+
+        <a href="/contact/" class="cta-btn">
+            Start Your Project
+        </a>
+
+    </div>
+</section>
+
+<!-- SEE MORE JAVASCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".editor-card-item");
+    const seeMoreBtn = document.getElementById("seeMoreBtn");
+    const seeMoreContainer = document.getElementById("seeMoreContainer");
+
+    let expanded = false;
+
+    // Hide cards after the first 3
+    cards.forEach(function (card, index) {
+
+        if (index >= 3) {
+            card.classList.add("is-hidden");
+        }
+
+    });
+
+    // Hide button if there are 3 or fewer editors
+    if (cards.length <= 3) {
+        seeMoreContainer.style.display = "none";
+        return;
+    }
+
+    seeMoreBtn.addEventListener("click", function () {
+
+        expanded = !expanded;
+
+        cards.forEach(function (card, index) {
+
+            if (index >= 3) {
+
+                if (expanded) {
+                    card.classList.remove("is-hidden");
+                } else {
+                    card.classList.add("is-hidden");
+                }
+
+            }
+
+        });
+
+        seeMoreBtn.textContent = expanded ? "See Less" : "See More";
+
+    });
+
+});
+</script>
+
+{% endblock %}

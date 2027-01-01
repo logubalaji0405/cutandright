@@ -1,0 +1,6 @@
+body{font-family:Arial,sans-serif;background:#081719;color:#f3ffff}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(8,23,25,.72),rgba(8,23,25,.82)),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72");background-size:cover;background-position:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;color:#f3ffff}
+.card{background:#17383b;color:#f3ffff;border:1px solid rgba(133,206,209,.24);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#85ced1}
+.footer{background:#071416;color:#b9d1d2;text-align:center;padding:40px;margin-top:50px}

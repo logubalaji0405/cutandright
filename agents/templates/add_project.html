@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+.project-form-section{padding:70px 15px;min-height:70vh}
+.project-form-card{max-width:760px;margin:auto;padding:38px;background:linear-gradient(145deg,#17383B,#0C2326);border:1px solid var(--border);border-radius:24px;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.project-form-card h1{text-align:center;color:var(--primary);font-weight:800;margin-bottom:10px}
+.project-form-card .intro{text-align:center;color:var(--muted);margin-bottom:30px}
+.project-form-card label{display:block;margin:16px 0 8px;font-weight:600}
+.project-form-card input,.project-form-card textarea,.project-form-card select{width:100%;padding:12px;border-radius:10px}
+.project-form-card input[type=file]{padding:9px}
+@media(max-width:576px){.project-form-card{padding:24px 18px}}
+</style>
+<section class="project-form-section"><div class="project-form-card">
+ <h1>Add New Project</h1><p class="intro">Choose an editor and upload the project image or video.</p>
+ <form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}
+   <div class="mb-3"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+    {% for error in field.errors %}<div class="text-warning small">{{ error }}</div>{% endfor %}
+   </div>
+  {% endfor %}
+  <button class="btn w-100 mt-3" type="submit">Save Project</button>
+ </form>
+</div></section>
+{% endblock %}

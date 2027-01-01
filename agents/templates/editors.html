@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<style>
+.editor-page{padding:65px 0 80px;min-height:70vh}
+.editor-heading{text-align:center;margin-bottom:42px}
+.editor-heading h1{color:var(--primary);font-weight:800;font-size:clamp(2rem,5vw,3.2rem)}
+.editor-heading p{color:var(--muted)}
+.editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.editor-card{background:linear-gradient(145deg,#17383B,#0C2326);border:1px solid var(--border);border-radius:22px;overflow:hidden;text-align:center;padding:28px 22px;transition:.3s}
+.editor-card:hover{transform:translateY(-6px);box-shadow:0 14px 35px rgba(133,206,209,.15);border-color:var(--primary)}
+.editor-avatar{width:145px;height:145px;object-fit:cover;border-radius:50%;border:4px solid var(--primary);margin-bottom:18px}
+.editor-card h3{font-size:1.25rem;font-weight:700;color:var(--text)}
+.editor-role{color:var(--primary);font-weight:600}
+.editor-bio{color:var(--muted);font-size:.92rem;line-height:1.7;min-height:55px}
+.editor-stats{display:flex;justify-content:space-around;margin:20px 0;color:var(--muted);font-size:.85rem}
+.editor-stats strong{display:block;color:var(--text);font-size:1rem}
+@media(max-width:767px){.editor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.editor-card{padding:20px 12px}.editor-avatar{width:105px;height:105px}.editor-bio{font-size:.82rem}}
+@media(max-width:420px){.editor-grid{grid-template-columns:1fr}}
+</style>
+<section class="editor-page"><div class="container">
+ <div class="editor-heading">
+  <h1>Our Creative Editors</h1><p>Meet the people behind our creative work.</p>
+  <a href="{% url 'add_editor' %}" class="btn mt-3"><i class="fa-solid fa-user-plus me-2"></i>Add Editor</a>
+ </div>
+ <div class="editor-grid">
+ {% for editor in editors %}
+  <article class="editor-card">
+   {% if editor.image %}<img class="editor-avatar" src="{{ editor.image.url }}" alt="{{ editor.name }}">{% endif %}
+   <h3>{{ editor.name }}</h3><div class="editor-role">{{ editor.role }}</div>
+   <p class="editor-bio mt-3">{{ editor.bio }}</p>
+   <div class="editor-stats">
+    <div><strong>{{ editor.posts }}</strong>Posts</div><div><strong>{{ editor.followers }}</strong>Followers</div><div><strong>{{ editor.following }}</strong>Following</div>
+   </div>
+   <a class="btn btn-sm" href="{{ editor.instagram }}" target="_blank" rel="noopener">Instagram</a>
+   <a class="btn btn-sm" href="{% url 'projects' %}">Projects</a>
+  </article>
+ {% empty %}<p class="text-center">No editors have been added yet.</p>{% endfor %}
+ </div>
+</div></section>
+{% endblock %}
